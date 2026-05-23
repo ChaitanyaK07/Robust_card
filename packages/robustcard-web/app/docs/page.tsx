@@ -12,7 +12,7 @@ robustcard scan --model gpt-4o-mini --api-key $OPENAI_API_KEY`}
 
         <h2 className="text-2xl font-semibold mt-8">GitHub Action</h2>
         <pre className="bg-slate-900 text-slate-100 p-4 rounded-md text-sm overflow-x-auto">
-{`- uses: YOUR_USERNAME/robustcard-action@v1
+{`- uses: ChaitanyaK07/robustcard-action@v1
   with:
     model: gpt-4o-mini
     api-key: \${{ secrets.OPENAI_API_KEY }}

@@ -20,7 +20,7 @@ export default function RootLayout({
             <nav className="flex gap-6 text-sm">
               <a href="/scan/new" className="hover:underline">New Scan</a>
               <a href="/docs" className="hover:underline">Docs</a>
-              <a href="https://github.com/YOUR_USERNAME/robustcard" className="hover:underline">GitHub</a>
+              <a href="https://github.com/ChaitanyaK07/robustcard" className="hover:underline">GitHub</a>
             </nav>
           </div>
         </header>

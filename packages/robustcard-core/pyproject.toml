@@ -9,7 +9,7 @@ description = "Attack library and bandit coordinator for LLM vulnerability scann
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "YOUR_NAME" }]
+authors = [{ name = "Chaitanya K" }]
 dependencies = [
     "litellm>=1.40.0",
     "pydantic>=2.0",

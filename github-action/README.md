@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: YOUR_USERNAME/robustcard-action@v1
+      - uses: ChaitanyaK07/robustcard-action@v1
         with:
           model: gpt-4o-mini
           api-key: ${{ secrets.OPENAI_API_KEY }}

@@ -10,7 +10,7 @@
 ## First-time setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/robustcard
+git clone https://github.com/ChaitanyaK07/robustcard
 cd robustcard
 
 # Create a .env from the template

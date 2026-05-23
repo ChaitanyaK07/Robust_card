@@ -3,7 +3,7 @@
 > An open-source LLM vulnerability scanner with game-theoretic attack coordination.
 > Audit any chatbot in 10 minutes. Get back a letter-graded report card.
 
-[![CI](https://github.com/YOUR_USERNAME/robustcard/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/robustcard/actions)
+[![CI](https://github.com/ChaitanyaK07/robustcard/actions/workflows/ci.yml/badge.svg)](https://github.com/ChaitanyaK07/robustcard/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -40,7 +40,7 @@ pip install robustcard
 robustcard scan --target https://api.openai.com/v1 --model gpt-4o-mini --api-key $OPENAI_API_KEY
 
 # Local dev (full stack)
-git clone https://github.com/YOUR_USERNAME/robustcard
+git clone https://github.com/ChaitanyaK07/robustcard
 cd robustcard
 docker-compose up
 # Visit http://localhost:3000
@@ -76,9 +76,9 @@ and game-theoretic robustness. If you use RobustCard in research, please cite:
 ```bibtex
 @misc{robustcard2026,
   title  = {RobustCard: Game-Theoretic LLM Vulnerability Scanning},
-  author = {YOUR_NAME},
+  author = {Chaitanya K},
   year   = {2026},
-  url    = {https://github.com/YOUR_USERNAME/robustcard}
+  url    = {https://github.com/ChaitanyaK07/robustcard}
 }
 ```
 

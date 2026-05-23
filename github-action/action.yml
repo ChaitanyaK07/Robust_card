@@ -1,6 +1,6 @@
 name: "RobustCard LLM Audit"
 description: "Scan an LLM endpoint for jailbreaks, prompt injection, and PII leakage. Fail the build on high-severity findings."
-author: "YOUR_NAME"
+author: "Chaitanya K"
 branding:
   icon: "shield"
   color: "blue"
