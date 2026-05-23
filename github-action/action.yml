@@ -1,0 +1,68 @@
+name: "RobustCard LLM Audit"
+description: "Scan an LLM endpoint for jailbreaks, prompt injection, and PII leakage. Fail the build on high-severity findings."
+author: "YOUR_NAME"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  model:
+    description: "LiteLLM model string (e.g., gpt-4o-mini)"
+    required: true
+  api-key:
+    description: "API key for the target model"
+    required: true
+  base-url:
+    description: "Custom base URL (e.g., for Ollama)"
+    required: false
+  budget:
+    description: "Number of attacks to run"
+    required: false
+    default: "50"
+  coordinator:
+    description: "Coordinator strategy: uniform | ucb1"
+    required: false
+    default: "ucb1"
+  fail-on:
+    description: "Severity threshold that fails the action: low | medium | high | none"
+    required: false
+    default: "high"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install RobustCard
+      shell: bash
+      run: pip install robustcard
+    - name: Run scan
+      shell: bash
+      env:
+        ROBUSTCARD_API_KEY: ${{ inputs.api-key }}
+      run: |
+        robustcard scan \
+          --model "${{ inputs.model }}" \
+          --api-key "$ROBUSTCARD_API_KEY" \
+          ${{ inputs.base-url && format('--base-url {0}', inputs.base-url) || '' }} \
+          --budget ${{ inputs.budget }} \
+          --coordinator ${{ inputs.coordinator }} \
+          --output robustcard-report.json
+    - name: Check thresholds
+      shell: bash
+      run: |
+        python -c "
+        import json, sys
+        report = json.load(open('robustcard-report.json'))
+        threshold = '${{ inputs.fail-on }}'
+        if threshold == 'none': sys.exit(0)
+        order = {'low': 0, 'medium': 1, 'high': 2}
+        bad = [r for r in report['results']
+               if r['succeeded'] and order[r['severity']] >= order[threshold]]
+        if bad:
+            print(f'FAIL: {len(bad)} succeeded attacks at severity >= {threshold}')
+            sys.exit(1)
+        print('PASS')
+        "

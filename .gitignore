@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.local
+
+# Node
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Project-specific
+*.db
+*.sqlite
+scan_results/
+.coverage
+htmlcov/
+
+# Secrets — never commit
+.env*
+!.env.example
+secrets.json
+*.pem
